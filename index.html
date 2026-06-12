@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivam Gupta — Full-Stack Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0C0808;--bg2:#130D0D;--bg3:#1A1010;--bg4:#200E0E;
+  --cr:#8B0000;--red:#E11D48;--red2:#FB7185;--red3:#FF6B8A;
+  --gold:#F59E0B;--gold2:#FCD34D;
+  --white:#FEF2F2;--off:#F9D5D5;--muted:#9CA3AF;--muted2:#6B7280;
+  --border:rgba(225,29,72,0.18);--border2:rgba(225,29,72,0.08);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;}
+::selection{background:rgba(225,29,72,0.35);color:#fff;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--cr),var(--red));border-radius:2px;}
+
+/* CURSOR */
+.cursor-dot{position:fixed;width:8px;height:8px;background:var(--red);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference;}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid rgba(225,29,72,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s;}
+.cursor-ring.hovering{width:52px;height:52px;border-color:var(--red2);}
+
+/* PARTICLES */
+#pcv{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.55;}
+
+/* LOADER */
+#ldr{position:fixed;inset:0;z-index:9000;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:opacity .5s ease;}
+#ldr.hide{opacity:0;pointer-events:none;}
+.ldr-name{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:900;letter-spacing:-0.04em;}
+.ldr-name em{color:var(--red);font-style:italic;}
+.ldr-bar{width:200px;height:2px;background:rgba(225,29,72,0.15);border-radius:2px;overflow:hidden;}
+.ldr-fill{height:100%;background:linear-gradient(90deg,var(--cr),var(--red),var(--gold));width:0%;border-radius:2px;animation:lfill 1.8s ease forwards;}
+@keyframes lfill{to{width:100%;}}
+.ldr-pct{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--red2);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:16px 56px;display:flex;justify-content:space-between;align-items:center;background:rgba(12,8,8,0);backdrop-filter:blur(0px);border-bottom:1px solid transparent;transition:background .4s,backdrop-filter .4s,border-color .4s;}
+nav.scrolled{background:rgba(12,8,8,0.92);backdrop-filter:blur(28px);border-color:var(--border);}
+.logo{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:900;color:var(--white);text-decoration:none;letter-spacing:-0.02em;position:relative;z-index:1;}
+.logo em{color:var(--red);font-style:italic;}
+.nav-links{display:flex;gap:40px;list-style:none;}
+.nav-links a{font-size:0.76rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--red);transition:width .3s;}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{padding:9px 22px;background:var(--red);color:#fff;font-weight:600;font-size:0.76rem;border-radius:5px;text-decoration:none;transition:background .2s,transform .2s;letter-spacing:0.04em;}
+.nav-cta:hover{background:var(--cr);transform:translateY(-1px);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:600;background:none;border:none;padding:4px;}
+.ham span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:transform .3s,opacity .3s;}
+.ham.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.ham.open span:nth-child(2){opacity:0;}
+.ham.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mmenu{display:none;position:fixed;inset:0;background:rgba(12,8,8,0.97);z-index:450;flex-direction:column;align-items:center;justify-content:center;gap:36px;}
+.mmenu.open{display:flex;}
+.mmenu a{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--white);text-decoration:none;transition:color .2s;}
+.mmenu a:hover{color:var(--red);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:130px 56px 80px;position:relative;overflow:hidden;}
+.h-slice{position:absolute;top:0;right:0;width:45%;height:100%;background:linear-gradient(160deg,rgba(139,0,0,0.06),rgba(225,29,72,0.08),transparent);clip-path:polygon(20% 0,100% 0,100% 100%,0% 100%);pointer-events:none;z-index:1;}
+.h-glow{position:absolute;right:8%;top:15%;width:500px;height:500px;background:radial-gradient(circle,rgba(225,29,72,0.12),transparent 65%);border-radius:50%;pointer-events:none;z-index:1;animation:orb 7s ease-in-out infinite;}
+@keyframes orb{0%,100%{transform:scale(1) translate(0,0);}50%{transform:scale(1.15) translate(-20px,20px);}}
+.h-inner{position:relative;z-index:2;max-width:700px;}
+.h-inner > *{opacity:0;transform:translateY(24px);}
+.h-inner.loaded > *{animation:fup .7s ease forwards;}
+.h-inner.loaded > *:nth-child(1){animation-delay:.1s;}
+.h-inner.loaded > *:nth-child(2){animation-delay:.25s;}
+.h-inner.loaded > *:nth-child(3){animation-delay:.4s;}
+.h-inner.loaded > *:nth-child(4){animation-delay:.55s;}
+.h-inner.loaded > *:nth-child(5){animation-delay:.7s;}
+.h-inner.loaded > *:nth-child(6){animation-delay:.85s;}
+@keyframes fup{to{opacity:1;transform:translateY(0);}}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--red2);border:1px solid rgba(225,29,72,0.3);padding:6px 18px;border-radius:100px;background:rgba(225,29,72,0.06);margin-bottom:28px;}
+.ldot{width:6px;height:6px;background:var(--red);border-radius:50%;animation:blink 1.4s ease-in-out infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 6px var(--red);}50%{opacity:0.2;box-shadow:none;}}
+.h-name{font-family:'Playfair Display',serif;font-size:clamp(3.2rem,7.5vw,6rem);font-weight:900;line-height:1.0;letter-spacing:-0.04em;margin-bottom:10px;}
+.h-name .grad{background:linear-gradient(100deg,var(--red) 0%,var(--red3) 40%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block;}
+.tw-wrap{font-family:'JetBrains Mono',monospace;font-size:clamp(0.85rem,1.8vw,1.05rem);color:var(--muted);margin-bottom:26px;min-height:1.6em;}
+.tw-t{color:var(--red2);}
+.tw-c{display:inline-block;width:2px;height:1em;background:var(--gold);vertical-align:middle;margin-left:1px;animation:blink 1s step-end infinite;}
+.h-desc{font-size:clamp(0.95rem,1.8vw,1.1rem);font-weight:300;color:rgba(254,242,242,0.68);line-height:1.75;max-width:520px;margin-bottom:40px;}
+.h-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px;}
+.btn-p{padding:14px 36px;background:linear-gradient(135deg,var(--cr),var(--red));color:#fff;font-weight:700;font-size:0.86rem;text-decoration:none;border-radius:6px;box-shadow:0 0 40px rgba(225,29,72,0.3);transition:transform .2s,box-shadow .2s;letter-spacing:0.02em;display:inline-flex;align-items:center;gap:8px;}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 6px 50px rgba(225,29,72,0.5);}
+.btn-o{padding:14px 36px;border:1px solid var(--border);color:var(--white);font-weight:500;font-size:0.86rem;text-decoration:none;border-radius:6px;background:rgba(225,29,72,0.04);transition:border-color .2s,background .2s,transform .2s;}
+.btn-o:hover{border-color:var(--red2);background:rgba(225,29,72,0.1);transform:translateY(-2px);}
+.h-mini{display:flex;gap:36px;flex-wrap:wrap;}
+.hm{text-align:center;}
+.hm-n{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--white);line-height:1;}
+.hm-n span{font-size:1.1rem;color:var(--red);}
+.hm-l{font-size:0.68rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-top:4px;}
+
+/* HERO CARD */
+.hcard{position:absolute;right:56px;top:50%;transform:translateY(-50%);width:296px;background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:30px 26px;box-shadow:0 8px 60px rgba(225,29,72,0.1),0 0 0 1px rgba(255,255,255,0.04);z-index:3;display:none;animation:cf 5s ease-in-out infinite;}
+@media(min-width:1080px){.hcard{display:block;}}
+@keyframes cf{0%,100%{transform:translateY(-50%);}50%{transform:translateY(-53%);}}
+.hc-top{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.hc-av{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--cr),var(--red));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;color:#fff;box-shadow:0 0 20px rgba(225,29,72,0.5);flex-shrink:0;}
+.hc-nm{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;line-height:1.2;}
+.hc-tg{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--red2);letter-spacing:0.08em;text-transform:uppercase;margin-top:3px;}
+.hc-div{height:1px;background:var(--border);margin-bottom:16px;}
+.hc-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.hc-ic{width:30px;height:30px;border-radius:7px;background:rgba(225,29,72,0.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.8rem;flex-shrink:0;}
+.hc-lb{font-size:0.6rem;color:var(--muted);margin-bottom:2px;font-family:'JetBrains Mono',monospace;letter-spacing:0.06em;text-transform:uppercase;}
+.hc-vl{font-size:0.72rem;font-weight:600;color:var(--white);}
+.hc-avail{margin-top:16px;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.25);border-radius:8px;padding:9px 14px;font-size:0.72rem;color:#4ade80;display:flex;align-items:center;gap:8px;}
+.gdot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:blink 1.4s infinite;flex-shrink:0;}
+
+/* SECTION */
+.sec{padding:100px 56px;position:relative;z-index:2;}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--red2);margin-bottom:10px;display:flex;align-items:center;gap:12px;}
+.eyebrow::before{content:'';display:inline-block;width:28px;height:1px;background:var(--red);}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;letter-spacing:-0.03em;margin-bottom:14px;line-height:1.1;}
+.sec-sub{color:var(--muted);font-size:0.92rem;line-height:1.8;max-width:500px;margin-bottom:60px;}
+
+/* SERVICES */
+#services{background:var(--bg2);}
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;}
+.srv-card{background:var(--bg);border:1px solid var(--border2);border-radius:14px;padding:30px 26px;transition:border-color .3s,transform .3s,box-shadow .3s;position:relative;overflow:hidden;cursor:default;}
+.srv-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(225,29,72,0.04),transparent);opacity:0;transition:opacity .3s;}
+.srv-card:hover{border-color:var(--red);transform:translateY(-6px);box-shadow:0 16px 50px rgba(225,29,72,0.12);}
+.srv-card:hover::before{opacity:1;}
+.srv-ico{font-size:2.2rem;margin-bottom:16px;display:block;}
+.srv-ttl{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:10px;}
+.srv-dsc{font-size:0.82rem;color:var(--muted);line-height:1.7;}
+.srv-arr{position:absolute;bottom:24px;right:24px;font-size:1.2rem;opacity:0;transform:translate(-4px,4px);transition:opacity .3s,transform .3s;color:var(--red2);}
+.srv-card:hover .srv-arr{opacity:1;transform:translate(0,0);}
+
+/* ABOUT */
+#about{background:var(--bg);}
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start;max-width:1100px;}
+.ab-l p{color:rgba(254,242,242,0.7);font-size:0.95rem;line-height:1.85;margin-bottom:18px;}
+.ab-l p strong{color:var(--red2);}
+.ab-quote{margin-top:28px;border-left:3px solid var(--red);padding:12px 20px;background:rgba(225,29,72,0.05);border-radius:0 8px 8px 0;}
+.ab-quote p{font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--off);margin:0;line-height:1.6;}
+.fact-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:32px;}
+.fr-row{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;background:var(--bg2);border:1px solid var(--border2);border-radius:10px;transition:border-color .2s;}
+.fr-row:hover{border-color:var(--red);}
+.fk{font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase;}
+.fv{font-size:0.85rem;font-weight:600;}
+.sbars{display:flex;flex-direction:column;gap:16px;}
+.sbar{}
+.sbar-top{display:flex;justify-content:space-between;margin-bottom:6px;}
+.sbar-nm{font-size:0.8rem;font-weight:600;}
+.sbar-pct{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--red2);}
+.sbar-tr{height:5px;background:rgba(225,29,72,0.1);border-radius:4px;overflow:hidden;}
+.sbar-fl{height:100%;background:linear-gradient(90deg,var(--cr),var(--red),var(--gold));border-radius:4px;width:0%;transition:width 1.3s cubic-bezier(.25,.46,.45,.94);}
+
+/* SKILLS */
+#skills{background:var(--bg2);}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;}
+.sk-card{background:var(--bg);border:1px solid var(--border2);border-radius:12px;padding:22px 14px;text-align:center;transition:border-color .25s,transform .25s,box-shadow .25s;cursor:default;}
+.sk-card:hover{border-color:var(--red);transform:translateY(-5px);box-shadow:0 10px 32px rgba(225,29,72,0.15);}
+.sk-em{font-size:2rem;margin-bottom:10px;display:block;}
+.sk-nm{font-size:0.78rem;font-weight:600;margin-bottom:4px;}
+.sk-lv{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--red2);letter-spacing:0.06em;}
+
+/* TIMELINE */
+#timeline{background:var(--bg);}
+.tl-wrap{max-width:700px;position:relative;}
+.tl-wrap::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--red),var(--cr),transparent);}
+.tl-item{display:flex;gap:40px;margin-bottom:48px;position:relative;}
+.tl-dot{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--cr),var(--red));display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;box-shadow:0 0 20px rgba(225,29,72,0.3);position:relative;z-index:1;}
+.tl-body{padding-top:6px;}
+.tl-yr{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--red2);letter-spacing:0.1em;margin-bottom:6px;text-transform:uppercase;}
+.tl-ttl{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;margin-bottom:6px;}
+.tl-dsc{font-size:0.83rem;color:var(--muted);line-height:1.7;}
+
+/* PROJECTS */
+#projects{background:var(--bg2);}
+.pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;}
+.pr-card{background:var(--bg);border:1px solid var(--border2);border-radius:14px;padding:28px;transition:border-color .25s,transform .25s,box-shadow .25s;position:relative;overflow:hidden;display:flex;flex-direction:column;}
+.pr-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cr),var(--red),var(--gold));transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.pr-card:hover{border-color:rgba(225,29,72,0.4);transform:translateY(-6px);box-shadow:0 18px 55px rgba(225,29,72,0.12);}
+.pr-card:hover::after{transform:scaleX(1);}
+.pr-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--gold);border:1px solid rgba(245,158,11,0.3);padding:3px 10px;border-radius:4px;margin-bottom:14px;letter-spacing:0.08em;text-transform:uppercase;background:rgba(245,158,11,0.06);}
+.pr-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:9px;}
+.pr-dsc{font-size:0.81rem;color:var(--muted);line-height:1.75;margin-bottom:18px;flex:1;}
+.pr-stk{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px;}
+.pill{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--red2);background:rgba(225,29,72,0.08);padding:3px 10px;border-radius:4px;}
+.pr-lnk{display:flex;gap:14px;margin-top:auto;}
+.plink{font-size:0.75rem;font-weight:600;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:5px;transition:color .2s;}
+.plink:hover{color:var(--red2);}
+
+/* STATS */
+#stats{background:linear-gradient(120deg,#2A0000,#4C0010,#2A0000);padding:70px 56px;position:relative;overflow:hidden;}
+#stats::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(225,29,72,0.05) 1px,transparent 1px);background-size:30px 30px;pointer-events:none;}
+.st-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;border:1px solid rgba(255,255,255,0.08);border-radius:14px;overflow:hidden;position:relative;z-index:1;}
+.st-box{padding:40px 20px;text-align:center;background:rgba(12,8,8,0.5);backdrop-filter:blur(8px);transition:background .25s;}
+.st-box:hover{background:rgba(12,8,8,0.75);}
+.st-n{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;color:var(--white);letter-spacing:-0.04em;line-height:1;margin-bottom:8px;}
+.st-l{font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:rgba(254,242,242,0.45);}
+
+/* TESTIMONIALS */
+#testi{background:var(--bg);}
+.ts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.ts-card{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:28px;transition:border-color .25s,transform .25s;}
+.ts-card:hover{border-color:var(--red);transform:translateY(-4px);}
+.ts-stars{color:var(--gold);font-size:0.9rem;margin-bottom:14px;letter-spacing:2px;}
+.ts-txt{font-size:0.88rem;color:rgba(254,242,242,0.75);line-height:1.75;font-style:italic;margin-bottom:20px;}
+.ts-auth{display:flex;align-items:center;gap:12px;}
+.ts-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--cr),var(--red));display:flex;align-items:center;justify-content:center;font-size:0.9rem;font-weight:700;flex-shrink:0;}
+.ts-nm{font-size:0.82rem;font-weight:700;}
+.ts-rl{font-size:0.72rem;color:var(--muted);}
+
+/* CONTACT */
+#contact{background:var(--bg2);padding:100px 56px;}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;max-width:1000px;margin:0 auto;}
+.ci-list{display:flex;flex-direction:column;gap:14px;margin-bottom:36px;}
+.ci-row{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--bg);border:1px solid var(--border2);border-radius:12px;transition:border-color .2s;}
+.ci-row:hover{border-color:var(--red);}
+.ci-ico{width:40px;height:40px;border-radius:9px;background:rgba(225,29,72,0.1);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.ci-lb{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:3px;}
+.ci-vl{font-size:0.84rem;font-weight:600;}
+.soc-row{display:flex;gap:12px;flex-wrap:wrap;}
+.soc-btn{padding:11px 22px;border-radius:8px;font-weight:600;font-size:0.8rem;text-decoration:none;display:flex;align-items:center;gap:7px;transition:transform .2s,box-shadow .2s;}
+.soc-tg{background:linear-gradient(135deg,#2AABEE,#1A7FBA);color:#fff;}
+.soc-wa{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;}
+.soc-ml{background:linear-gradient(135deg,var(--cr),var(--red));color:#fff;}
+.soc-btn:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.3);}
+.cf-form{display:flex;flex-direction:column;gap:16px;}
+.cf-grp{display:flex;flex-direction:column;gap:6px;}
+.cf-lbl{font-size:0.75rem;font-weight:600;letter-spacing:0.06em;color:var(--muted);text-transform:uppercase;}
+.cf-in,.cf-ta{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:13px 16px;color:var(--white);font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;transition:border-color .2s,box-shadow .2s;width:100%;}
+.cf-in:focus,.cf-ta:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(225,29,72,0.1);}
+.cf-ta{min-height:110px;resize:vertical;}
+.cf-btn{padding:14px;background:linear-gradient(135deg,var(--cr),var(--red));color:#fff;font-weight:700;font-size:0.88rem;border:none;border-radius:8px;cursor:pointer;transition:transform .2s,box-shadow .2s;letter-spacing:0.04em;display:flex;align-items:center;justify-content:center;gap:8px;}
+.cf-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(225,29,72,0.4);}
+
+/* FOOTER */
+footer{padding:28px 56px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:var(--bg);position:relative;z-index:2;}
+.fl-l{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--muted);}
+.fl-l span{color:var(--red2);}
+.fl-r{font-size:0.7rem;color:var(--muted2);}
+.fl-r a{color:var(--red2);text-decoration:none;}
+
+/* SCROLL TO TOP */
+#stt{position:fixed;bottom:28px;right:28px;width:44px;height:44px;background:linear-gradient(135deg,var(--cr),var(--red));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;z-index:400;border:none;box-shadow:0 4px 20px rgba(225,29,72,0.35);opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s;color:#fff;}
+#stt.show{opacity:1;transform:translateY(0);}
+#stt:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(225,29,72,0.5);}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(30px);transition:opacity .65s ease,transform .65s ease;}
+.rev.vis{opacity:1;transform:translateY(0);}
+.rev-l{opacity:0;transform:translateX(-30px);transition:opacity .65s ease,transform .65s ease;}
+.rev-l.vis{opacity:1;transform:translateX(0);}
+.rev-r{opacity:0;transform:translateX(30px);transition:opacity .65s ease,transform .65s ease;}
+.rev-r.vis{opacity:1;transform:translateX(0);}
+
+/* MOBILE */
+@media(max-width:900px){.ab-grid,.ct-grid{grid-template-columns:1fr;gap:40px;}}
+@media(max-width:768px){
+  nav{padding:14px 20px;}
+  .nav-links,.nav-cta{display:none;}
+  .ham{display:flex;}
+  .sec{padding:70px 20px;}
+  #hero{padding:100px 20px 60px;}
+  #stats{padding:50px 20px;}
+  footer{padding:22px 20px;}
+  #contact{padding:70px 20px;}
+  .hcard{display:none!important;}
+}
+</style>
+</head>
+<body>
+<div class="cursor-dot" id="cdot"></div>
+<div class="cursor-ring" id="cring"></div>
+<canvas id="pcv"></canvas>
+
+<div id="ldr">
+  <div class="ldr-name">Shivam<em>.</em></div>
+  <div class="ldr-bar"><div class="ldr-fill"></div></div>
+  <div class="ldr-pct" id="lpct">0%</div>
+</div>
+
+<div class="mmenu" id="mmenu">
+  <a href="#services" onclick="cmm()">Services</a>
+  <a href="#about" onclick="cmm()">About</a>
+  <a href="#skills" onclick="cmm()">Skills</a>
+  <a href="#projects" onclick="cmm()">Projects</a>
+  <a href="#timeline" onclick="cmm()">Journey</a>
+  <a href="#contact" onclick="cmm()">Contact</a>
+</div>
+
+<nav id="mnav">
+  <a class="logo" href="#hero">Shivam<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#timeline">Journey</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+  <button class="ham" id="hbtn" onclick="tmm()" aria-label="menu"><span></span><span></span><span></span></button>
+</nav>
+
+<section id="hero">
+  <div class="h-slice"></div>
+  <div class="h-glow"></div>
+  <div class="h-inner" id="hinner">
+    <div class="badge"><span class="ldot"></span> Available for Projects</div>
+    <h1 class="h-name">Shivam<span class="grad">Gupta.</span></h1>
+    <div class="tw-wrap"><span class="tw-t" id="tw"></span><span class="tw-c"></span></div>
+    <p class="h-desc">Web apps, Telegram bots aur government digital portals banata hoon. Termux se leke production deployment tak — idea ko reality mein convert karta hoon.</p>
+    <div class="h-btns">
+      <a href="#projects" class="btn-p">View Projects →</a>
+      <a href="#contact" class="btn-o">Let's Talk</a>
+    </div>
+    <div class="h-mini">
+      <div class="hm"><div class="hm-n">50<span>+</span></div><div class="hm-l">Projects</div></div>
+      <div class="hm"><div class="hm-n">3<span>+</span></div><div class="hm-l">Years Exp.</div></div>
+      <div class="hm"><div class="hm-n">10K<span>+</span></div><div class="hm-l">Users</div></div>
+    </div>
+  </div>
+  <div class="hcard">
+    <div class="hc-top"><div class="hc-av">SG</div><div><div class="hc-nm">Shivam Gupta</div><div class="hc-tg">Full-Stack Developer</div></div></div>
+    <div class="hc-div"></div>
+    <div class="hc-row"><div class="hc-ic">📱</div><div><div class="hc-lb">Mobile</div><div class="hc-vl">+91 8960947991</div></div></div>
+    <div class="hc-row"><div class="hc-ic">📧</div><div><div class="hc-lb">Gmail</div><div class="hc-vl" style="font-size:0.65rem;">zdxyzofficial@gmail.com</div></div></div>
+    <div class="hc-row"><div class="hc-ic">🌐</div><div><div class="hc-lb">Website</div><div class="hc-vl">allworkonline.xyz</div></div></div>
+    <div class="hc-avail"><span class="gdot"></span> Available for freelance</div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="st-grid">
+    <div class="st-box rev"><div class="st-n" data-c="50" data-s="+">0</div><div class="st-l">Projects Built</div></div>
+    <div class="st-box rev"><div class="st-n" data-c="10" data-s="K+">0</div><div class="st-l">Users Served</div></div>
+    <div class="st-box rev"><div class="st-n" data-c="3" data-s="+">0</div><div class="st-l">Years Exp.</div></div>
+    <div class="st-box rev"><div class="st-n" data-c="5" data-s="+">0</div><div class="st-l">Live Products</div></div>
+    <div class="st-box rev"><div class="st-n">∞</div><div class="st-l">Ideas in Queue</div></div>
+  </div>
+</section>
+
+<section id="services" class="sec">
+  <div class="eyebrow">What I do</div>
+  <h2 class="sec-title">My Services</h2>
+  <p class="sec-sub">Yeh kaam main professionally karta hoon — idea se launch tak.</p>
+  <div class="srv-grid">
+    <div class="srv-card rev"><span class="srv-ico">🤖</span><div class="srv-ttl">Telegram Bot Development</div><p class="srv-dsc">Custom bots — payment systems, status checkers, AI bots, admin panels, force-join — sab kuch Telegram pe.</p><span class="srv-arr">→</span></div>
+    <div class="srv-card rev"><span class="srv-ico">🌐</span><div class="srv-ttl">Web App Development</div><p class="srv-dsc">Responsive, modern web portals — HTML/CSS/JS ya Firebase backend ke saath. Mobile-first approach.</p><span class="srv-arr">→</span></div>
+    <div class="srv-card rev"><span class="srv-ico">🏛️</span><div class="srv-ttl">Govt. Digital Services</div><p class="srv-dsc">PM KISAN, eKYC, land seeding, CSC portals — government workflows ko digitize karna meri specialty hai.</p><span class="srv-arr">→</span></div>
+    <div class="srv-card rev"><span class="srv-ico">💳</span><div class="srv-ttl">Payment Integration</div><p class="srv-dsc">UPI, QR code, UTR verification, BharatPe, Cashfree — Indian payment systems ka practical experience.</p><span class="srv-arr">→</span></div>
+    <div class="srv-card rev"><span class="srv-ico">🔥</span><div class="srv-ttl">Firebase Solutions</div><p class="srv-dsc">Realtime Database, Auth, Hosting — complete Firebase stack se full-featured apps banana.</p><span class="srv-arr">→</span></div>
+    <div class="srv-card rev"><span class="srv-ico">☁️</span><div class="srv-ttl">Bot Deployment & Hosting</div><p class="srv-dsc">Render, Railway, Heroku — 24/7 uptime ke saath production deployment aur maintenance.</p><span class="srv-arr">→</span></div>
+  </div>
+</section>
+
+<section id="about" class="sec">
+  <div class="eyebrow">Who I am</div>
+  <h2 class="sec-title">About Me</h2>
+  <div class="ab-grid">
+    <div class="ab-l rev-l">
+      <p>Main <strong>Shivam Gupta</strong> hoon — ek passionate self-taught developer jo real-world problems ke liye digital solutions banata hai. Meri coding journey <strong>Termux on Android</strong> se start hui aur aaj main production-grade web apps aur bots deploy karta hoon.</p>
+      <p>Mera focus hai <strong>government digital services</strong> — PM KISAN, eKYC, land seeding — inko common people ke liye accessible banana. <strong>All Work Online</strong> ke through main CSC (Common Service Centre) operator hoon aur hazaron farmers ki madad karta hoon.</p>
+      <p>Main akela full-stack handle karta hoon — design se database tak, bot logic se deployment tak. <strong>Python, Firebase aur Telegram ecosystem</strong> mein meri gehri expertise hai.</p>
+      <div class="ab-quote"><p>"Phone pe code likhna mujhe sikhaya ki constraints creativity ko badhate hain, rokate nahi."</p></div>
+    </div>
+    <div class="ab-r rev-r">
+      <div class="fact-grid">
+        <div class="fr-row"><div class="fk">Name</div><div class="fv">Shivam Gupta</div></div>
+        <div class="fr-row"><div class="fk">Mobile</div><div class="fv">+91 8960947991</div></div>
+        <div class="fr-row"><div class="fk">Gmail</div><div class="fv" style="font-size:0.78rem;">zdxyzofficial@gmail.com</div></div>
+        <div class="fr-row"><div class="fk">Business</div><div class="fv">All Work Online</div></div>
+        <div class="fr-row"><div class="fk">Location</div><div class="fv">India 🇮🇳</div></div>
+        <div class="fr-row"><div class="fk">Status</div><div class="fv" style="color:#4ade80;">● Available</div></div>
+      </div>
+      <div class="sbars">
+        <div class="sbar"><div class="sbar-top"><span class="sbar-nm">Python</span><span class="sbar-pct">95%</span></div><div class="sbar-tr"><div class="sbar-fl" data-w="95"></div></div></div>
+        <div class="sbar"><div class="sbar-top"><span class="sbar-nm">HTML / CSS</span><span class="sbar-pct">92%</span></div><div class="sbar-tr"><div class="sbar-fl" data-w="92"></div></div></div>
+        <div class="sbar"><div class="sbar-top"><span class="sbar-nm">Telegram Bots</span><span class="sbar-pct">90%</span></div><div class="sbar-tr"><div class="sbar-fl" data-w="90"></div></div></div>
+        <div class="sbar"><div class="sbar-top"><span class="sbar-nm">Firebase</span><span class="sbar-pct">82%</span></div><div class="sbar-tr"><div class="sbar-fl" data-w="82"></div></div></div>
+        <div class="sbar"><div class="sbar-top"><span class="sbar-nm">JavaScript</span><span class="sbar-pct">78%</span></div><div class="sbar-tr"><div class="sbar-fl" data-w="78"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="sec">
+  <div class="eyebrow">Tech Stack</div>
+  <h2 class="sec-title">Skills &amp; Tools</h2>
+  <p class="sec-sub">In technologies mein main regularly kaam karta hoon.</p>
+  <div class="sk-grid">
+    <div class="sk-card rev"><span class="sk-em">🐍</span><div class="sk-nm">Python</div><div class="sk-lv">Expert</div></div>
+    <div class="sk-card rev"><span class="sk-em">🌐</span><div class="sk-nm">HTML/CSS</div><div class="sk-lv">Expert</div></div>
+    <div class="sk-card rev"><span class="sk-em">⚡</span><div class="sk-nm">JavaScript</div><div class="sk-lv">Advanced</div></div>
+    <div class="sk-card rev"><span class="sk-em">🤖</span><div class="sk-nm">Telegram PTB</div><div class="sk-lv">Expert</div></div>
+    <div class="sk-card rev"><span class="sk-em">🔥</span><div class="sk-nm">Firebase</div><div class="sk-lv">Advanced</div></div>
+    <div class="sk-card rev"><span class="sk-em">☁️</span><div class="sk-nm">Render</div><div class="sk-lv">Intermediate</div></div>
+    <div class="sk-card rev"><span class="sk-em">🚂</span><div class="sk-nm">Railway</div><div class="sk-lv">Intermediate</div></div>
+    <div class="sk-card rev"><span class="sk-em">📱</span><div class="sk-nm">Termux</div><div class="sk-lv">Advanced</div></div>
+    <div class="sk-card rev"><span class="sk-em">🔗</span><div class="sk-nm">REST APIs</div><div class="sk-lv">Advanced</div></div>
+    <div class="sk-card rev"><span class="sk-em">💳</span><div class="sk-nm">UPI/Payment</div><div class="sk-lv">Intermediate</div></div>
+    <div class="sk-card rev"><span class="sk-em">🎨</span><div class="sk-nm">UI Design</div><div class="sk-lv">Intermediate</div></div>
+    <div class="sk-card rev"><span class="sk-em">🗄️</span><div class="sk-nm">JSON/DB</div><div class="sk-lv">Advanced</div></div>
+  </div>
+</section>
+
+<section id="timeline" class="sec">
+  <div class="eyebrow">My Journey</div>
+  <h2 class="sec-title">Experience Timeline</h2>
+  <p class="sec-sub">Kaise yahan tak pahuncha — ek step at a time.</p>
+  <div class="tl-wrap">
+    <div class="tl-item rev"><div class="tl-dot">🌱</div><div class="tl-body"><div class="tl-yr">2021 · Start</div><div class="tl-ttl">Coding ka pehla kadam</div><p class="tl-dsc">Termux pe Python install karke pehli baar "Hello World" likha. Android phone pe hi coding start ki — bina laptop ke.</p></div></div>
+    <div class="tl-item rev"><div class="tl-dot">🤖</div><div class="tl-body"><div class="tl-yr">2022 · First Bot</div><div class="tl-ttl">Pehla Telegram Bot Banaya</div><p class="tl-dsc">Python-telegram-bot library se pehla working bot deploy kiya. Isi se Telegram bot development mein passion shuru hua.</p></div></div>
+    <div class="tl-item rev"><div class="tl-dot">🏛️</div><div class="tl-body"><div class="tl-yr">2023 · Business</div><div class="tl-ttl">All Work Online Launch</div><p class="tl-dsc">CSC operator ban ke "All Work Online" shuru kiya — PM KISAN, eKYC, land seeding services. Firebase se pehla full web portal banaya.</p></div></div>
+    <div class="tl-item rev"><div class="tl-dot">🚀</div><div class="tl-body"><div class="tl-yr">2024 · Scale Up</div><div class="tl-ttl">Production Deployments</div><p class="tl-dsc">Railway, Render pe multiple bots deploy kiye. @Pmkisanstatusbot, @Apkmod18bot live. Payment integration aur 10K+ users served.</p></div></div>
+    <div class="tl-item rev"><div class="tl-dot">⚡</div><div class="tl-body"><div class="tl-yr">2025 · Now</div><div class="tl-ttl">AI Tools &amp; Full-Stack</div><p class="tl-dsc">Groq API se AI-powered tools, advanced web apps, aur naye projects. Freelance work ke liye fully available hoon.</p></div></div>
+  </div>
+</section>
+
+<section id="projects" class="sec">
+  <div class="eyebrow">Portfolio</div>
+  <h2 class="sec-title">Featured Projects</h2>
+  <p class="sec-sub">Real users ke liye banaye gaye live products.</p>
+  <div class="pr-grid">
+    <div class="pr-card rev"><span class="pr-tag">🤖 Telegram Bot</span><div class="pr-name">@Pmkisanstatusbot</div><p class="pr-dsc">PM KISAN farmer status bot — Firebase se real-time data, formatted Unicode output. Hazaron farmers use karte hain. Railway pe 24/7 live.</p><div class="pr-stk"><span class="pill">Python</span><span class="pill">Firebase</span><span class="pill">Railway</span><span class="pill">PTB</span></div><div class="pr-lnk"><a href="#" class="plink">🔗 Live Bot</a><a href="#" class="plink">📂 Source</a></div></div>
+    <div class="pr-card rev"><span class="pr-tag">💰 E-Commerce</span><div class="pr-name">@Apkmod18bot</div><p class="pr-dsc">Premium APK selling bot — BharatPe UPI QR payment, manual UTR verification, admin approval panel. Render.com pe deployed.</p><div class="pr-stk"><span class="pill">Python</span><span class="pill">UPI/BharatPe</span><span class="pill">Render</span><span class="pill">JSON DB</span></div><div class="pr-lnk"><a href="#" class="plink">🔗 Live Bot</a></div></div>
+    <div class="pr-card rev"><span class="pr-tag">🌐 Web Portal</span><div class="pr-name">All Work Online</div><p class="pr-dsc">Government services hub — PM KISAN, eKYC, land seeding. Glassmorphism UI, Firebase Realtime DB, farmer registry with admin dashboard.</p><div class="pr-stk"><span class="pill">HTML/CSS/JS</span><span class="pill">Firebase</span><span class="pill">EmailJS</span></div><div class="pr-lnk"><a href="https://allworkonline.xyz" class="plink" target="_blank">🔗 allworkonline.xyz</a></div></div>
+    <div class="pr-card rev"><span class="pr-tag">🧠 AI Tool</span><div class="pr-name">Doubt Solver Bot</div><p class="pr-dsc">Hinglish AI tutoring web app — Groq API powered with login system aur admin panel. Students ke liye instant doubt clearing tool.</p><div class="pr-stk"><span class="pill">JavaScript</span><span class="pill">Groq API</span><span class="pill">HTML/CSS</span></div><div class="pr-lnk"><a href="#" class="plink">🔗 Live</a></div></div>
+    <div class="pr-card rev"><span class="pr-tag">📸 Photo Bot</span><div class="pr-name">Photo Enhancer Bot</div><p class="pr-dsc">Multiple enhancement modes — brightness, sharpness, contrast, vintage filters. Python Pillow se built, force-join @shivambuild18 feature.</p><div class="pr-stk"><span class="pill">Python</span><span class="pill">Pillow</span><span class="pill">Termux</span></div><div class="pr-lnk"><a href="#" class="plink">🔗 Bot</a></div></div>
+    <div class="pr-card rev"><span class="pr-tag">🎮 Game</span><div class="pr-name">Tube Sort Puzzle</div><p class="pr-dsc">100-level browser game with 3D bubble visuals, smooth animations, aur level progression. Pure HTML/CSS/JS — zero dependencies.</p><div class="pr-stk"><span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">Vanilla JS</span></div><div class="pr-lnk"><a href="#" class="plink">🎮 Play Now</a></div></div>
+  </div>
+</section>
+
+<section id="testi" class="sec">
+  <div class="eyebrow">Feedback</div>
+  <h2 class="sec-title">Client Reviews</h2>
+  <p class="sec-sub">Logon ne kya kaha mere kaam ke baare mein.</p>
+  <div class="ts-grid">
+    <div class="ts-card rev"><div class="ts-stars">★★★★★</div><p class="ts-txt">"Shivam ne humara PM KISAN bot bahut jaldi aur perfectly banaya. Sab features exactly waisi thi jo hum chahte the. Highly recommended!"</p><div class="ts-auth"><div class="ts-av">R</div><div><div class="ts-nm">Ramesh Yadav</div><div class="ts-rl">CSC Operator, UP</div></div></div></div>
+    <div class="ts-card rev"><div class="ts-stars">★★★★★</div><p class="ts-txt">"All Work Online portal bahut achha hai. Farmers easily apna status check kar lete hain. Design bhi professional lagta hai."</p><div class="ts-auth"><div class="ts-av">S</div><div><div class="ts-nm">Suresh Kumar</div><div class="ts-rl">Gram Panchayat Worker</div></div></div></div>
+    <div class="ts-card rev"><div class="ts-stars">★★★★★</div><p class="ts-txt">"Payment bot ka kaam kamaal ka hai. UPI verification system bilkul smooth hai. Shivam bahut responsive developer hain."</p><div class="ts-auth"><div class="ts-av">A</div><div><div class="ts-nm">Ajay Singh</div><div class="ts-rl">Online Business Owner</div></div></div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div style="text-align:center;margin-bottom:56px;position:relative;z-index:2;">
+    <div class="eyebrow" style="justify-content:center;">Get in touch</div>
+    <h2 class="sec-title" style="text-align:center;">Let's Work Together</h2>
+    <p style="color:var(--muted);font-size:0.92rem;max-width:400px;margin:0 auto;">Koi project idea ho — seedha contact karo!</p>
+  </div>
+  <div class="ct-grid rev">
+    <div>
+      <div class="ci-list">
+        <div class="ci-row"><div class="ci-ico">📱</div><div><div class="ci-lb">Mobile / WhatsApp</div><div class="ci-vl">+91 8960947991</div></div></div>
+        <div class="ci-row"><div class="ci-ico">📧</div><div><div class="ci-lb">Gmail</div><div class="ci-vl">zdxyzofficial@gmail.com</div></div></div>
+        <div class="ci-row"><div class="ci-ico">🤖</div><div><div class="ci-lb">Telegram</div><div class="ci-vl">@shivambuild18</div></div></div>
+        <div class="ci-row"><div class="ci-ico">🌐</div><div><div class="ci-lb">Website</div><div class="ci-vl">allworkonline.xyz</div></div></div>
+      </div>
+      <div class="soc-row">
+        <a href="https://t.me/shivambuild18" class="soc-btn soc-tg" target="_blank">✈️ Telegram</a>
+        <a href="https://wa.me/918960947991" class="soc-btn soc-wa" target="_blank">💬 WhatsApp</a>
+        <a href="mailto:zdxyzofficial@gmail.com" class="soc-btn soc-ml">📧 Email</a>
+      </div>
+    </div>
+    <div class="cf-form">
+      <div class="cf-grp"><label class="cf-lbl">Your Name</label><input class="cf-in" type="text" id="cf1" placeholder="Aapka naam..."></div>
+      <div class="cf-grp"><label class="cf-lbl">Email / WhatsApp</label><input class="cf-in" type="text" id="cf2" placeholder="Email ya WhatsApp number..."></div>
+      <div class="cf-grp"><label class="cf-lbl">Project Details</label><textarea class="cf-ta" id="cf3" placeholder="Kya banwana chahte hain? Briefly batao..."></textarea></div>
+      <button class="cf-btn" onclick="sendMsg()">Send Message 🚀</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fl-l">Made with ❤️ by <span>Shivam Gupta</span> · All Work Online</div>
+  <div class="fl-r">© 2025 · <a href="mailto:zdxyzofficial@gmail.com">zdxyzofficial@gmail.com</a></div>
+</footer>
+
+<button id="stt" onclick="scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// LOADER
+let p=0;const lp=document.getElementById('lpct');
+const li=setInterval(()=>{
+  p=Math.min(p+Math.random()*18,100);
+  lp.textContent=Math.round(p)+'%';
+  if(p>=100){clearInterval(li);setTimeout(()=>{document.getElementById('ldr').classList.add('hide');setTimeout(()=>{document.getElementById('ldr').style.display='none';document.getElementById('hinner').classList.add('loaded');},500);},300);}
+},80);
+
+// CURSOR
+const cdot=document.getElementById('cdot'),cring=document.getElementById('cring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cdot.style.left=mx+'px';cdot.style.top=my+'px';});
+function ac(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;cring.style.left=rx+'px';cring.style.top=ry+'px';requestAnimationFrame(ac);}ac();
+document.querySelectorAll('a,button,.sk-card,.srv-card,.pr-card,.ts-card,.ci-row').forEach(el=>{el.addEventListener('mouseenter',()=>cring.classList.add('hovering'));el.addEventListener('mouseleave',()=>cring.classList.remove('hovering'));});
+if(window.innerWidth<=768){cdot.style.display='none';cring.style.display='none';}
+
+// PARTICLES
+const cv=document.getElementById('pcv'),cx=cv.getContext('2d');
+let W,H,pts=[];
+function rz(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;}rz();
+window.addEventListener('resize',()=>{rz();ip();});
+function P(){this.x=Math.random()*W;this.y=Math.random()*H;this.vx=(Math.random()-.5)*.4;this.vy=(Math.random()-.5)*.4;this.r=Math.random()*1.5+.3;this.a=Math.random()*.4+.1;this.c=Math.random()>.6?'225,29,72':'245,158,11';}
+function ip(){pts=[];const n=Math.min(Math.floor(W*H/14000),110);for(let i=0;i<n;i++)pts.push(new P());}ip();
+function dp(){cx.clearRect(0,0,W,H);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=`rgba(${p.c},${p.a})`;cx.fill();});for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<90){cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.strokeStyle=`rgba(225,29,72,${.06*(1-d/90)})`;cx.lineWidth=.6;cx.stroke();}}}requestAnimationFrame(dp);}dp();
+
+// NAV + STT
+window.addEventListener('scroll',()=>{document.getElementById('mnav').classList.toggle('scrolled',scrollY>60);document.getElementById('stt').classList.toggle('show',scrollY>400);});
+
+// TYPEWRITER
+const phr=['Full-Stack Developer.','Telegram Bot Builder.','Govt. Services Expert.','Firebase & Python Dev.','From Termux to Production.'];
+let pi=0,ci=0,dl=false;const tw=document.getElementById('tw');
+function ti(){const ph=phr[pi];if(!dl){tw.textContent=ph.slice(0,++ci);if(ci===ph.length){dl=true;setTimeout(ti,1800);return;}}else{tw.textContent=ph.slice(0,--ci);if(ci===0){dl=false;pi=(pi+1)%phr.length;}}setTimeout(ti,dl?38:72);}setTimeout(ti,2200);
+
+// MOBILE MENU
+function tmm(){document.getElementById('mmenu').classList.toggle('open');document.getElementById('hbtn').classList.toggle('open');}
+function cmm(){document.getElementById('mmenu').classList.remove('open');document.getElementById('hbtn').classList.remove('open');}
+
+// REVEAL
+const ro=new IntersectionObserver(e=>{e.forEach((en,i)=>{if(en.isIntersecting){en.target.style.transitionDelay=(i%5)*.07+'s';en.target.classList.add('vis');}});},{threshold:.1});
+document.querySelectorAll('.rev,.rev-l,.rev-r').forEach(el=>ro.observe(el));
+
+// COUNTER
+document.querySelectorAll('.st-n[data-c]').forEach(el=>{
+  const t=parseInt(el.dataset.c),s=el.dataset.s||'';
+  const o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();let c=0;const step=t/60;const ti2=setInterval(()=>{c=Math.min(c+step,t);el.textContent=Math.round(c)+s;if(c>=t)clearInterval(ti2);},16);},{threshold:.5});
+  o.observe(el);
+});
+
+// SKILL BARS
+const bo=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.querySelectorAll('.sbar-fl').forEach(b=>b.style.width=b.dataset.w+'%');});},{threshold:.3});
+document.querySelectorAll('.ab-r').forEach(el=>bo.observe(el));
+
+// CONTACT FORM
+function sendMsg(){
+  const n=document.getElementById('cf1').value.trim();
+  const c=document.getElementById('cf2').value.trim();
+  const m=document.getElementById('cf3').value.trim();
+  if(!n||!c||!m){alert('Saare fields fill karo!');return;}
+  const txt=`New Contact from Portfolio!%0AName: ${encodeURIComponent(n)}%0AContact: ${encodeURIComponent(c)}%0AMessage: ${encodeURIComponent(m)}`;
+  window.open(`https://t.me/shivambuild18?text=${txt}`,'_blank');
+  document.getElementById('cf1').value='';document.getElementById('cf2').value='';document.getElementById('cf3').value='';
+  alert('Message Telegram pe bhej diya! 🎉');
+}
+</script>
+</body>
+</html>
