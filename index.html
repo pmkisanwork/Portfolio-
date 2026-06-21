@@ -530,16 +530,46 @@ document.querySelectorAll('.st-n[data-c]').forEach(el=>{
 const bo=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.querySelectorAll('.sbar-fl').forEach(b=>b.style.width=b.dataset.w+'%');});},{threshold:.3});
 document.querySelectorAll('.ab-r').forEach(el=>bo.observe(el));
 
-// CONTACT FORM
-function sendMsg(){
+// CONTACT FORM -> TELEGRAM BOT
+const TG_BOT_TOKEN = '8831541386:AAGC6oDQaCDdmdvuq_5R_4rILONB4Wqev30';
+const TG_CHAT_ID = '5908811700';
+
+async function sendMsg(){
   const n=document.getElementById('cf1').value.trim();
   const c=document.getElementById('cf2').value.trim();
   const m=document.getElementById('cf3').value.trim();
   if(!n||!c||!m){alert('Saare fields fill karo!');return;}
-  const txt=`New Contact from Portfolio!%0AName: ${encodeURIComponent(n)}%0AContact: ${encodeURIComponent(c)}%0AMessage: ${encodeURIComponent(m)}`;
-  window.open(`https://t.me/shivambuild18?text=${txt}`,'_blank');
-  document.getElementById('cf1').value='';document.getElementById('cf2').value='';document.getElementById('cf3').value='';
-  alert('Message Telegram pe bhej diya! 🎉');
+
+  const btn=document.querySelector('.cf-btn');
+  const origTxt=btn.textContent;
+  btn.textContent='Sending...';
+  btn.disabled=true;
+
+  const text=`🔔 New Contact from Portfolio!\n\n👤 Name: ${n}\n📞 Contact: ${c}\n📝 Project: ${m}`;
+
+  try{
+    const res=await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({chat_id:TG_CHAT_ID,text:text})
+    });
+    const data=await res.json();
+    if(data.ok){
+      document.getElementById('cf1').value='';
+      document.getElementById('cf2').value='';
+      document.getElementById('cf3').value='';
+      alert('Message bhej diya! Jaldi reply milega 🎉');
+    }else{
+      console.error(data);
+      alert('Telegram Error: '+(data.description||JSON.stringify(data)));
+    }
+  }catch(err){
+    console.error(err);
+    alert('Network/JS Error: '+err.message);
+  }finally{
+    btn.textContent=origTxt;
+    btn.disabled=false;
+  }
 }
 </script>
 </body>
